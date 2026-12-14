@@ -1,14 +1,16 @@
 
 function ProductCard(props) {
-  return (
-    <div className="product-card">
-      <h3>{props.name}</h3>
+    return (
+        <div className="product-card">
 
-      <p>Price: ₹{props.price}</p>
+            <img src={props.image} alt={props.name} className="product-image"/>
+            <h3>{props.name}</h3>
 
-      <button>Add to Cart</button>
-    </div>
-  )
+            <p>Price: ₹{props.price}</p>
+
+            <button>Add to Cart</button>
+        </div>
+    )
 }
 
 export default ProductCard

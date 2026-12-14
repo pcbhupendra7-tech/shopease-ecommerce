@@ -97,3 +97,20 @@ main button {
 .product-card p {
   margin-bottom: 15px;
 }
+
+.product-image {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-card button{
+  margin-top: 10px;
+}
