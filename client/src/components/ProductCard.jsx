@@ -1,11 +1,14 @@
-function ProductCard(){
-    return(
-        <div className="product-card">
-            <h3>Wireless Headphone</h3>
-            <p>Price:₹1,499</p>
-            <button>Add to Cart</button>
-        </div>
-    )
+
+function ProductCard(props) {
+  return (
+    <div className="product-card">
+      <h3>{props.name}</h3>
+
+      <p>Price: ₹{props.price}</p>
+
+      <button>Add to Cart</button>
+    </div>
+  )
 }
 
 export default ProductCard

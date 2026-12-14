@@ -23,7 +23,22 @@ function App() {
 
         <button>Explore Product</button>
 
-        <ProductCard/>
+        <div className="product-list">
+          <ProductCard
+            name="Wireless Headphones"
+            price={1499}
+          />
+
+          <ProductCard
+            name="Mechanical keyboard"
+            price={999}
+          />
+
+          <ProductCard
+            name="Wireless Mouse"
+            price={499}
+          />
+        </div>
       </main>
     </div>
   )
