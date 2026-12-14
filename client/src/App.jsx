@@ -2,6 +2,29 @@ import './App.css'
 import ProductCard from './components/ProductCard'
 
 function App() {
+  const products = [
+    {
+      id: 1,
+      name: "Wireless Headphones",
+      price: 1499
+    },
+    {
+      id: 2,
+      name: "Mechanical Keyboard",
+      price: 999
+    },
+    {
+      id: 3,
+      name: "Wireless Mouse",
+      price: 499
+    },
+    {
+      id: 4,
+      name: "Bluetooth Speaker",
+      price: 1999
+    }
+  ]
+
   return (
     <div>
       <nav>
@@ -24,20 +47,14 @@ function App() {
         <button>Explore Product</button>
 
         <div className="product-list">
-          <ProductCard
-            name="Wireless Headphones"
-            price={1499}
-          />
 
-          <ProductCard
-            name="Mechanical keyboard"
-            price={999}
-          />
-
-          <ProductCard
-            name="Wireless Mouse"
-            price={499}
-          />
+          {products.map((product) => (
+            <ProductCard
+              key={product.id}
+              name={product.name}
+              price={product.price}
+            />
+          ))}
         </div>
       </main>
     </div>
