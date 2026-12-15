@@ -130,3 +130,25 @@ main button {
 .search-input:focus {
   border-color: #333;
 }
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.category-btn {
+  padding: 10px 20px;
+  background-color: white;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.category-btn.active {
+  background-color: #222;
+  color: white;
+  border-color: #222;
+}
