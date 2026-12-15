@@ -1,8 +1,9 @@
 import './App.css'
 import ProductCard from './components/ProductCard'
+import { useState } from 'react'
 
 function App() {
-
+  const [search, setSearch] = useState('')
   const products = [
     {
       id: 1,
@@ -30,6 +31,10 @@ function App() {
     }
   ]
 
+  const filteredProducts = products.filter((product) =>
+    product.name.toLowerCase().includes(search.toLowerCase())
+  )
+
 
   return (
     <div>
@@ -52,16 +57,27 @@ function App() {
 
         <button>Explore Product</button>
 
-        <div className="product-list">
+        <input
+          type="text"
+          placeholder="Search products..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="search-input"
+        />
 
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              name={product.name}
-              price={product.price}
-              image={product.image}
-            />
-          ))}
+        <div className="product-list">
+          {filteredProducts.length === 0 ? (
+            <p>No products found.</p>
+          ) : (
+            filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                name={product.name}
+                price={product.price}
+                image={product.image}
+              />
+            ))
+          )}
         </div>
       </main>
     </div>
