@@ -6,6 +6,7 @@ function App() {
   const [search, setSearch] = useState('')
   const [selectedCategory, setselectedCategory] = useState('All')
   const categories = ['All', 'Audio', 'Accessories']
+  const [sortOrder, setSortOrder] = useState('defaullt')
   const products = [
     {
       id: 1,
@@ -45,6 +46,18 @@ function App() {
 
     return matchesSearch && matchesCategory
 
+  })
+
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    if (sortOrder === 'low-to-high') {
+      return a.price - b.price
+    }
+
+    if (sortOrder === 'high-to-low') {
+      return b.price - a.price
+    }
+
+    return 0
   })
 
 
@@ -94,7 +107,7 @@ function App() {
           {filteredProducts.length === 0 ? (
             <p>No products found.</p>
           ) : (
-            filteredProducts.map((product) => (
+            sortedProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 name={product.name}
@@ -103,6 +116,19 @@ function App() {
               />
             ))
           )}
+        </div>
+
+        <div className="sort-container">
+          <label htmlFor="sort">Sort by:</label>
+
+          <select id="sort"
+            value={sortOrder}
+            onChange={(e) => setSortOrder(e.target.value)}
+          >
+            <option value="default">Default</option>
+            <option value="low-to-high">Price: Low to High</option>
+            <option value="high-to-low">Price: High to Low</option>
+          </select>
         </div>
       </main>
     </div>
