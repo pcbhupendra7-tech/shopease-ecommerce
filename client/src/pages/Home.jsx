@@ -1,10 +1,8 @@
 import products from '../data/products'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
 
 function Home() {
-  const navigate = useNavigate()
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [sortOrder, setSortOrder] = useState('default')
@@ -40,7 +38,7 @@ function Home() {
       <h1>Welcome to ShopEase</h1>
       <p>Discover amazing products at great prices.</p>
 
-      <button onClick={() => navigate('/products')}>Explore Products</button>
+      <button>Explore Products</button>
 
       <input
         type="text"
@@ -87,9 +85,7 @@ function Home() {
           sortedProducts.map((product) => (
             <ProductCard
               key={product.id}
-              name={product.name}
-              price={product.price}
-              image={product.image}
+              product={product}
             />
           ))
         )}
